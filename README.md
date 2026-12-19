@@ -23,3 +23,8 @@ for s in ~/.agents/skills/*/; do ln -sfn "${s%/}" ~/.claude/skills/; done
 
 In OpenCode, don't also link into `~/.config/opencode/skills`. Two skills with
 the same ID override each other.
+
+## License
+
+[MIT](LICENSE). `catch-up` also carries tstack's MIT notice in
+`catch-up/LICENSE`.
