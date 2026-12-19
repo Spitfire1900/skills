@@ -20,9 +20,11 @@ reads are occasional. Don't switch models without retesting.
 
 ## Test setup lessons
 
-- Helpers given tools and a folder of files will read nearby files and copy
-  from them. That is why the skill hands over the image alone, in an empty
-  folder.
+- Helpers with tools read nearby files and copied from them. MiMo read the
+  answer key, and DeepSeek read a list of source filenames. The prompt tells
+  the helper not to read other files. If descriptions start echoing
+  filenames or notes, restore the step that copies the image into an empty
+  folder first (removed 2026-12-19 as unnecessary).
 - Agentic zooming made runs take 1.5–4 minutes. The prompt says not to use
   tools.
 - One run per model, so the ranking is indicative, not definitive.

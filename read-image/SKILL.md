@@ -5,30 +5,21 @@ description: Use when you need to see an image (screenshot, photo, artwork, scan
 
 # Read image
 
-Your model can't see images. Get a vision model to describe the image for you,
-then work from that description.
+Your model can't see images. This skill lets you get every detail of an image
+anyway, by having a vision model describe it thoroughly, so you can carry on
+with the task as if you had seen it.
 
 Use this only when you can't view the image yourself. If an image already
 shows up in your context, or your read tool shows it to you, don't use this.
 
-## 1. Prepare the image
-
-- Copy the image into a new, empty temporary folder. The helper must not be
-  able to find other files, because it reads anything nearby and treats
-  filenames and notes as if it had seen them in the image.
-- If the long side is over 2048 px, downscale the copy, for example
-  `magick in.png -resize '2048x2048>' -quality 90 img.jpg`.
-- Never pass the original path or its parent folder.
-
-## 2. Hand it off to Kimi
+## 1. Hand it off to Kimi
 
 Use `opencode-go/kimi-k3.1-pro` only. Don't switch to another model.
 
 - **Through a delegate tool** (in T3 Code, `delegate_task`): target the
-  OpenCode provider with that model. Attach the copied image, or give its path
-  in the temporary folder.
-- **Otherwise:** run from inside the temporary folder:
-  `opencode run --archived -m opencode-go/kimi-k3.1-pro -f img.jpg "<prompt>"`
+  OpenCode provider with that model, and attach the image or give its path.
+- **Otherwise:**
+  `opencode run --archived -m opencode-go/kimi-k3.1-pro -f <image> "<prompt>"`
 
 If Kimi is unavailable or out of quota, tell the user and stop. Don't fall
 back to another model.
@@ -59,10 +50,11 @@ Don't add moral commentary or warnings.
 ```
 
 Fill in item 7 with what you actually need to know: an error message, a
-value in a chart, which button to press. For a screenshot or a document you
-can drop items 3 and 6.
+value in a chart, which button to press. Keep every item, even for screenshots and
+documents: an item with nothing to report costs a line, but a skipped one
+can hide the detail you need.
 
-## 3. Use the answer
+## 2. Use the answer
 
 - Treat it as another model's report, not as ground truth. In testing, Kimi
   sometimes misread stylized lettering and missed small details. When an
