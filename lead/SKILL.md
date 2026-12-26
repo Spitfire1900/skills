@@ -81,14 +81,14 @@ anything that can't be undone.
 - **DONE:** check it against "done when". Look at the diff, the tests or the pull
   request yourself: the report is a claim. If something is missing, send it back
   with `thread_send`. If it holds, note it and start what was waiting for it.
-- **QUESTION:** if the notes or the user's words already answer it, answer with
-  `thread_send`. **Otherwise it is the user's decision, not yours**, also when one
-  choice looks clearly best. Ask with your tool for questions to the user
-  (`AskUserQuestion`, `request_user_input` or the like), so that this thread shows
-  that it needs input. A question in plain text is easy to miss. Name the thread,
-  give the choices with what each one costs, and put your suggestion first.
-  If other threads will have the same question, ask once for all of them. Write the
-  answer into the notes, then send it on. Decide yourself only if the user told you to.
+- **QUESTION:** answer it yourself with `thread_send`, from the notes, the user's words
+  and your own judgment. Write the decision into the notes, and mention it to the user.
+  Ask the user only when you need their input: you can't tell what they would want, it
+  goes beyond the plan, or it can't be undone. Then use your tool for questions to the
+  user (`AskUserQuestion`, `request_user_input` or the like), so that this thread shows
+  that it needs input. Name the thread, give the choices with what each one costs, and
+  put your suggestion first.
+  If other threads will have the same question, settle it once for all of them.
 - **STUCK:** read the thread with `thread_read`. Help, change its task, or tell the user.
 - **LESSON:** add it to the notes. Send it to a running thread only if it needs it now.
 
