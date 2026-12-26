@@ -26,6 +26,7 @@ have several:
 
 - **PRs:** take the repo from each PR URL, which may differ from the thread's
   working folder.
+- **Issues:** ones it filed, commented on or set out to fix.
 - **Local branches or worktrees:** with unpushed or uncommitted work. Note
   each path.
 - **Deliverables:** an answer, a report or page, pushed commits, an install
@@ -46,8 +47,19 @@ stale. Check live, and only what applies:
   - Did the problem get fixed, removed or replaced on the default branch?
   - On someone else's repo: does a maintainer's open or merged PR cover it?
     Search `gh pr list --repo <owner/name> --state all --search "<keywords>"`.
+    Keyword search ranks poorly and misses PRs, so also list what merged into
+    the PR's own files since the thread's work began:
+    `git log <base> --since="<YYYY-MM-DD> 00:00" --oneline -- <files>` (a bare
+    date means that day at the current time, which drops commits). Read the
+    ones that change the same function or behavior.
   - Does the repo cap open PRs per contributor (check CONTRIBUTING)? If so,
     count the user's open PRs against the cap.
+- **Issues:** is each one still open? If closed, find the PR that did it:
+  `gh issue view <n> --repo <owner/name> --json state,closedByPullRequestsReferences`.
+  Read that PR even if this thread already mentioned it or its number.
+- **Related PRs you found:** for each, work out what it covers, what it leaves
+  to this thread, whether the two conflict, and whether its testing proves
+  something this thread couldn't.
 - **Local branches:** `git fetch` in that checkout. Did the default branch
   absorb or obsolete the work?
 - **Deliverables:**
@@ -93,6 +105,9 @@ commit logs:
     the open PR count against the cap if the repo has one.
   - For everything else: what was delivered, where it lives, and whether it
     still holds.
+- **Related work:** only if step 2 found any. Link each PR that fixed part of
+  this, overlaps it or competes with it, and say in one sentence what that
+  means for this thread. Include ones already merged.
 - **What's left:** 1–3 bullets on real blockers.
 - **Next step:** one action or one decision, recommendation first. If the
   thread was waiting on the user, repeat that exact question. When the work
