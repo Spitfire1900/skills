@@ -6,6 +6,7 @@ any harness that loads `SKILL.md` folders.
 | Skill | What it does |
 |---|---|
 | `catch-up` | On "catch up", checks an old thread's work against live state: PRs, branches, deliverables. Rebases what's still needed and gives a 15-second summary, or recommends settling. Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT, see `catch-up/LICENSE`). |
+| `ship` | On "ship it", "commit to main and push" or "clean and settle", lands the thread's work on the default branch, removes the worktree, branch and scratch files it made, and settles the thread. Does only the steps you name. |
 | `agent-commit-attribution` | Adds a `Co-authored-by` trailer naming the model to commits an agent writes. |
 | `docker-acquisition` | Runs a tool through Docker when it can't be installed on the host. |
 | `read-image` | For models that can't see images: hands the image to Kimi K3.1 Pro (OpenCode Go) for a full, uncensored written description. |
