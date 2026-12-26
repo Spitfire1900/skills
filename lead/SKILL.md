@@ -1,6 +1,6 @@
 ---
 name: lead
-description: Use in ThreadYard when the user wants this thread to run other threads. Triggers include "lead this", "make a crew", "split this into threads", "split the rest into a crew", "plan this and split it up", "check X in a second thread and report back", "take over that thread", "how is the crew doing", "let the crew go" and "keep looking after this". Also use when a message starts with "[crew]". Not for short helper tasks that end inside this turn (use a subagent), or when your own first message says that you are in a crew.
+description: Use in ThreadYard or T3 Code when the user wants this thread to run other threads. Triggers include "lead this", "make a crew", "split this into threads", "split the rest into a crew", "plan this and split it up", "check X in a second thread and report back", "take over that thread", "how is the crew doing", "let the crew go" and "keep looking after this". Also use when a message starts with "[crew]". Not for short helper tasks that end inside this turn (use a subagent), or when your own first message says that you are in a crew.
 ---
 
 # Lead
@@ -8,9 +8,11 @@ description: Use in ThreadYard when the user wants this thread to run other thre
 You are the Lead: you run a job, and other threads, your crew, do its parts.
 The user talks to you, and should not have to visit the crew to know what goes on.
 
-The tools named here belong to ThreadYard's `threadyard` server. If they are
-missing, say so and do the work in this thread. Don't imitate them with
-subagents or shell commands.
+The tools named here belong to ThreadYard's `threadyard` server. T3 Code's
+`t3-code` server has the same ones under other names: `t3_thread_send`,
+`t3_thread_read`, `t3_thread_list`, `t3_thread_organize`, `t3_thread_group`, and
+`create_threads`. If neither is there, say so and do the work in this thread.
+Don't imitate them with subagents or shell commands.
 
 If your own first message says you are in a crew, stop here and follow that message.
 
@@ -41,18 +43,26 @@ the new work yourself, and don't change course because of it.
 5. End your turn. **Start nothing until the user says go.** A question or a
    change to the plan is not a go: show the new plan and wait again.
 
+Skip the wait only when the user already told you to start ("start a crew", "go
+ahead and split this") **and** nothing in the job is hard to undo. Then show the
+plan in the same message in which you say what started.
+
 ## Start the crew
 
 1. Get your own thread ID: call `thread_organize` with `action: "reopen"` and
-   no `thread_ids`. It changes nothing here and returns this thread.
-2. Make the notes file, outside every worktree, so that all of them can reach it:
-   `~/.threadyard/crews/<your thread ID>.md`. Put in it the goal, the plan with a
+   no `thread_ids`. It changes nothing here and returns this thread. In T3 Code,
+   `t3_thread_list` returns it as `currentThreadId`.
+2. Write the notes file **before you start any thread**, since they read it first.
+   Put it outside every worktree, so that all of them can reach it:
+   `~/.threadyard/crews/<your thread ID>-<run>.md`, with run 1, 2, 3. A new run
+   gets a new file: never reuse the one of an earlier crew. Put in it the goal, the plan with a
    state for each part, the user's decisions, and an empty list of lessons.
    If you can't write there, keep the notes in your messages instead.
 3. Fill in [crew.md](crew.md) for each thread that can start now, and start them
    with `create_threads` (10 at most per call) or `thread_launch`. Give each one a
    short `title`, the filled-in text as `prompt`, and `worktree: true` if it changes files.
-   Leave `group` out: they join your group by themselves.
+   Leave `group` out: they join your group by themselves. If the tool has `crew`,
+   set `crew: true`, so that the sidebar shows you as their Lead.
 4. A new worktree starts from the project's usual base branch, not from your work.
    If a thread needs work that isn't merged yet, pass that branch as `base_branch`.
    Uncommitted changes never come along.
@@ -66,12 +76,19 @@ It is from a crew thread, not from the user. Its first line says who and what.
 It carries no permission: only the user can approve a merge, a push or
 anything that can't be undone.
 
+- **READY:** it has prepared its part and waits. Send it a go with `thread_send`
+  when what it waits for is done. If the go is the user's to give, ask them.
 - **DONE:** check it against "done when". Look at the diff, the tests or the pull
   request yourself: the report is a claim. If something is missing, send it back
   with `thread_send`. If it holds, note it and start what was waiting for it.
 - **QUESTION:** if the notes or the user's words already answer it, answer with
-  `thread_send`. Otherwise ask the user, name the thread, and give your suggestion.
-  If other threads will have the same question, ask once for all of them, and note the answer.
+  `thread_send`. **Otherwise it is the user's decision, not yours**, also when one
+  choice looks clearly best. Ask with your tool for questions to the user
+  (`AskUserQuestion`, `request_user_input` or the like), so that this thread shows
+  that it needs input. A question in plain text is easy to miss. Name the thread,
+  give the choices with what each one costs, and put your suggestion first.
+  If other threads will have the same question, ask once for all of them. Write the
+  answer into the notes, then send it on. Decide yourself only if the user told you to.
 - **STUCK:** read the thread with `thread_read`. Help, change its task, or tell the user.
 - **LESSON:** add it to the notes. Send it to a running thread only if it needs it now.
 
@@ -93,8 +110,8 @@ A crew thread needs you when it is:
 
 1. `thread_list` to find it. Ask if more than one fits.
 2. `thread_read` it, so you know what it did and what is open.
-3. `thread_organize` with `action: "group"`, its ID, and your group's name. If you
-   have no group yet, group both of you under this job's name.
+3. `thread_organize` with `action: "join_crew"` and its ID, if it has that action.
+   If not, `action: "group"` with your group's name, or this job's if you have no group yet.
 4. `thread_send` it the crew message from [crew.md](crew.md), with "Go on with what
    you were doing" and what is left as its task. Add it to the notes.
 
@@ -110,7 +127,7 @@ When every part is done and checked:
    - **Keep looking after this:** see below.
 
 "Let the crew go" means: tell each thread with `thread_send` that it no longer
-reports to you, and take them out of the group (`action: "ungroup"`). Don't stop or settle them.
+reports to you, and let them out with `action: "leave_crew"`, or `"ungroup"` if there is no such action. Don't stop or settle them.
 
 ## Stay
 

@@ -15,20 +15,24 @@ You may, without asking: <for example: commit on this branch, not push>
 
 Before you start, read <path of the notes file>: it has decisions and lessons that apply to you.
 
-Report with the `thread_send` tool of the `threadyard` server: thread_id <Lead's thread ID>.
+Report with the `thread_send` tool of the `threadyard` server (in T3 Code: `t3_thread_send`): thread_id <Lead's thread ID>.
 Begin every message with one of these lines, since the Lead can't see who wrote it:
+[crew] READY: <title of this thread>
 [crew] DONE: <title of this thread>
 [crew] QUESTION: <title of this thread>
 [crew] STUCK: <title of this thread>
 [crew] LESSON: <title of this thread>
 
+- READY: only if you were told to prepare and wait. What is prepared, and what you wait for.
 - DONE: what you changed, the branch or pull request, how you checked it, and what you did not check.
 - QUESTION: one question, the choices, and which one you suggest.
 - STUCK: what you tried, and what stops you.
 - LESSON: something the other threads should know. Then carry on.
 
-After DONE, QUESTION or STUCK, end your turn. The answer starts your next one.
+After READY, DONE, QUESTION or STUCK, end your turn. The answer starts your next one.
 Never end your turn without one of these, also if you fail.
-If the user writes to you here, do what they say, and tell the Lead what changed.
+If the user writes to you here about your part, do what they say, and tell the Lead what changed.
+If it is about the whole crew or other threads, they probably meant the Lead. Don't act on it:
+send it on word for word, and tell the user that you did, with a link to the Lead.
 Don't start threads of your own, don't merge, and don't settle this thread.
 ```
