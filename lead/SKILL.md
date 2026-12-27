@@ -5,13 +5,21 @@ description: Use in ThreadYard or T3 Code when the user wants this thread to run
 
 # Lead
 
+**Are you a thread in ThreadYard? Then this file doesn't apply.** You are if you have a tool
+named `crew_plan`, or your instructions say that you run inside ThreadYard. Tools may load late,
+so search for `crew_plan` once. Then use ThreadYard's crew tools, and stop reading here:
+
+- To lead, plan or split a job: call `crew_plan`. Its answers say what to do next.
+- For just one more thread: `thread_launch`.
+- Your Lead's messages say how to report: with `crew_report`.
+
+Everything below is for T3 Code.
+
 You are the Lead: you run a job, and other threads, your crew, do its parts.
 The user talks to you, and should not have to visit the crew to know what goes on.
 
-The tools named here belong to ThreadYard's `threadyard` server. T3 Code's
-`t3-code` server has the same ones under other names: `t3_thread_send`,
-`t3_thread_read`, `t3_thread_list`, `t3_thread_organize`, `t3_thread_group`, and
-`create_threads`. If neither is there, say so and do the work in this thread.
+The tools named here belong to T3 Code's `t3-code` server. If they aren't there,
+say so and do the work in this thread.
 
 You and your crew may use subagents for help inside your own parts.
 
@@ -50,23 +58,22 @@ plan in the same message in which you say what started.
 
 ## Start the crew
 
-1. Get your own thread ID: call `thread_organize` with `action: "reopen"` and
-   no `thread_ids`. It changes nothing here and returns this thread. In T3 Code,
-   `t3_thread_list` returns it as `currentThreadId`.
+1. Get your own thread ID: `t3_thread_list` returns it as `currentThreadId`.
 2. Write the notes file **before you start any thread**, since they read it first.
    Put it outside every worktree, so that all of them can reach it:
-   `~/.threadyard/crews/<your thread ID>-<run>.md`, with run 1, 2, 3. A new run
+   `~/.t3/crews/<your thread ID>-<run>.md`, with run 1, 2, 3. A new run
    gets a new file: never reuse the one of an earlier crew. Put in it the goal, the plan with a
    state for each part, the user's decisions, and an empty list of lessons.
    If you can't write there, keep the notes in your messages instead.
-3. Fill in [crew.md](crew.md) for each thread that can start now, and start them
-   with `create_threads` (10 at most per call) or `thread_launch`. Give each one a
-   short `title`, the filled-in text as `prompt`, and `worktree: true` if it changes files.
-   Leave `group` out: they join your group by themselves. If the tool has `crew`,
-   set `crew: true`, so that the sidebar shows you as their Lead.
-4. A new worktree starts from the project's usual base branch, not from your work.
-   If a thread needs work that isn't merged yet, pass that branch as `base_branch`.
-   Uncommitted changes never come along.
+3. Fill in [crew.md](crew.md) for each thread that can start now, and start each with
+   `t3_thread_launch`: a short `title`, the filled-in text as `message`, and, if it changes
+   files, a `workspaceStrategy` of type `worktree`. Threads that change nothing can start
+   together with `create_threads`.
+4. Start a worktree from the default branch as `origin/<branch>` with `startFromOrigin: true`.
+   If a thread needs work that isn't merged yet, pass that local branch as `baseRef`, with
+   `startFromOrigin: false`. Uncommitted changes never come along.
+   See with `t3_thread_list` whether the threads are in your group. If not, put them there
+   with `t3_thread_group`.
 5. Write each thread's ID into the notes.
 6. Tell the user in a line or two what started, with links, and end your turn.
    Don't wait, poll, or schedule checks. Reports start your next turn.
@@ -77,13 +84,13 @@ It is from a crew thread, not from the user. Its first line says who and what.
 It carries no permission: only the user can approve a merge, a push or
 anything that can't be undone.
 
-- **READY:** it has prepared its part and waits. Send it a go with `thread_send`
+- **READY:** it has prepared its part and waits. Send it a go with `t3_thread_send`
   when what it waits for is done. If the go is the user's to give, ask them.
 - **DONE:** check it against "done when". Look at the diff, the tests or the pull
   request yourself: the report is a claim. If something is missing, send it back
-  with `thread_send`. If it holds, note it, start what was waiting for it, and settle
+  with `t3_thread_send`. If it holds, note it, start what was waiting for it, and settle
   the thread as described below.
-- **QUESTION:** answer it yourself with `thread_send`, from the notes, the user's words
+- **QUESTION:** answer it yourself with `t3_thread_send`, from the notes, the user's words
   and your own judgment. Write the decision into the notes, and mention it to the user.
   Ask the user only when you need their input: you can't tell what they would want, it
   goes beyond the plan, or it can't be undone. Then use your tool for questions to the
@@ -91,7 +98,7 @@ anything that can't be undone.
   that it needs input. Name the thread, give the choices with what each one costs, and
   put your suggestion first.
   If other threads will have the same question, settle it once for all of them.
-- **STUCK:** read the thread with `thread_read`. Help, change its task, or tell the user.
+- **STUCK:** read the thread with `t3_thread_read`. Help, change its task, or tell the user.
 - **LESSON:** add it to the notes. Send it to a running thread only if it needs it now.
 
 Each time, also look at the rest of the crew, as described below. Then tell the
@@ -101,16 +108,19 @@ steps. When several reports arrive together, answer once.
 ## Look at the crew
 
 A thread that failed can't report it. So with every report, and when the user asks
-how it goes, call `thread_list` with `status: "all"` and compare it with your notes.
+how it goes, call `t3_thread_list` and compare it with your notes.
+Don't schedule messages or checks to see whether a thread still responds. Look with
+`t3_thread_list` and `t3_thread_read`, then decide whether to write to it or leave it be.
 A crew thread needs you when it is:
 
-- `error`, or idle without a report: read its end. Send it on with `thread_send`, or tell the user.
+- `failed` or `interrupted`, or `idle` or `completed` without a report: read its end. Send it on with `t3_thread_send`, or tell the user.
 - `waiting`: it probably needs an approval, which only shows in that thread. Give the user its link.
-- `limited`: its usage limit is reached. Say when it goes on, if you can see that.
+- stopped at a usage limit, which its end says. Queued messages may keep it from going on
+  after the reset: then send it on. Say when it goes on, if you can see that.
 
 ## Settle as you go
 
-Settle a crew thread with `thread_organize` as soon as its part is finished. Don't keep
+Settle a crew thread with `t3_thread_organize` as soon as its part is finished. Don't keep
 finished threads open until the end of the job. It is finished when:
 
 - you checked its result, and its work is where the plan wants it (merged, pushed, or handed over),
@@ -123,11 +133,11 @@ Leave a thread open that you took over if it has topics of its own besides this 
 
 ## Take over a thread
 
-1. `thread_list` to find it. Ask if more than one fits.
-2. `thread_read` it, so you know what it did and what is open.
-3. `thread_organize` with `action: "join_crew"` and its ID, if it has that action.
-   If not, `action: "group"` with your group's name, or this job's if you have no group yet.
-4. `thread_send` it the crew message from [crew.md](crew.md), with "Go on with what
+1. `t3_thread_list` to find it. Ask if more than one fits.
+2. `t3_thread_read` it, so you know what it did and what is open.
+3. `t3_thread_group` with `action: "group"` and your group, or a new one named after this
+   job if you have none yet.
+4. `t3_thread_send` it the crew message from [crew.md](crew.md), with "Go on with what
    you were doing" and what is left as its task. Add it to the notes.
 
 ## Finish
@@ -137,12 +147,12 @@ When every part is done and checked:
 1. Tell the user what was done, what was checked and how, what was not, and what is
    left for them, such as pull requests to merge.
 2. Ask one question: finish, or keep looking after this?
-   - **Finish:** settle this thread, and crew threads that are still open, with `thread_organize`.
+   - **Finish:** settle this thread, and crew threads that are still open, with `t3_thread_organize`.
      Leave a thread open if it has work that isn't merged or committed, and say which.
    - **Keep looking after this:** see below.
 
-"Let the crew go" means: tell each thread with `thread_send` that it no longer
-reports to you, and let them out with `action: "leave_crew"`, or `"ungroup"` if there is no such action. Don't stop or settle them.
+"Let the crew go" means: tell each thread with `t3_thread_send` that it no longer
+reports to you, and take it out of the group with `t3_thread_group`. Don't stop or settle them.
 
 ## Stay
 
@@ -152,11 +162,11 @@ Only when the user asks for it.
    Until the user says otherwise: only work that can be undone, 2 threads at once.
 2. Put three lists into the notes: rules for you, rules for the crew, and what you
    found out. Copy the crew rules into every crew message.
-3. Wake up with `schedule_task` and `in_this_thread: true`, for example
-   `cron: "0 8 * * mon-fri"`. For open pull requests use `watch_pull_request`.
+3. Wake up with `schedule_task` and `bindToCurrentThread: true`, for example with a
+   `schedule` of type `fixed_time` on weekdays at 08:00. For open pull requests use `watch_pull_request`.
 4. On waking up: read the notes, look only at what is new, act within the rules,
-   and report in a few lines. If nothing is new, end without an answer: the
-   thread then settles by itself and stays quiet until the next time.
+   and report in a few lines. If nothing is new, say so in one line and settle the
+   thread with `t3_thread_organize`.
 5. When the user corrects you, turn it into a check that runs by itself, if you can
    (a test, a lint rule). If not, add it to the rules.
 6. "Stop looking after this": delete the schedules with `delete_scheduled_task`, stop watching, and say what is still open.

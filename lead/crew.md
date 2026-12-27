@@ -1,4 +1,6 @@
-# The first message of a crew thread
+# The first message of a crew thread, in T3 Code
+
+In ThreadYard, `thread_launch` with `part` writes this message by itself.
 
 The Lead copies the text below into the `prompt` of each crew thread and fills in
 every `<…>`. Leave out lines that don't apply. The thread sees nothing of the
@@ -15,7 +17,7 @@ You may, without asking: <for example: commit on this branch, not push>
 
 Before you start, read <path of the notes file>: it has decisions and lessons that apply to you.
 
-Report with the `thread_send` tool of the `threadyard` server (in T3 Code: `t3_thread_send`): thread_id <Lead's thread ID>.
+Report with the `t3_thread_send` tool of the `t3-code` server: threadId <Lead's thread ID>.
 Begin every message with one of these lines, since the Lead can't see who wrote it:
 [crew] READY: <title of this thread>
 [crew] DONE: <title of this thread>
