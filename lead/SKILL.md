@@ -12,7 +12,8 @@ The tools named here belong to ThreadYard's `threadyard` server. T3 Code's
 `t3-code` server has the same ones under other names: `t3_thread_send`,
 `t3_thread_read`, `t3_thread_list`, `t3_thread_organize`, `t3_thread_group`, and
 `create_threads`. If neither is there, say so and do the work in this thread.
-Don't imitate them with subagents or shell commands.
+
+You and your crew may use subagents for help inside your own parts.
 
 If your own first message says you are in a crew, stop here and follow that message.
 
@@ -80,7 +81,8 @@ anything that can't be undone.
   when what it waits for is done. If the go is the user's to give, ask them.
 - **DONE:** check it against "done when". Look at the diff, the tests or the pull
   request yourself: the report is a claim. If something is missing, send it back
-  with `thread_send`. If it holds, note it and start what was waiting for it.
+  with `thread_send`. If it holds, note it, start what was waiting for it, and settle
+  the thread as described below.
 - **QUESTION:** answer it yourself with `thread_send`, from the notes, the user's words
   and your own judgment. Write the decision into the notes, and mention it to the user.
   Ask the user only when you need their input: you can't tell what they would want, it
@@ -106,6 +108,19 @@ A crew thread needs you when it is:
 - `waiting`: it probably needs an approval, which only shows in that thread. Give the user its link.
 - `limited`: its usage limit is reached. Say when it goes on, if you can see that.
 
+## Settle as you go
+
+Settle a crew thread with `thread_organize` as soon as its part is finished. Don't keep
+finished threads open until the end of the job. It is finished when:
+
+- you checked its result, and its work is where the plan wants it (merged, pushed, or handed over),
+- its branch has nothing uncommitted or unmerged, and
+- you don't wait for an answer from it, and no later step of the plan is its own.
+
+With every report, look for finished threads that are still open, and settle them too. A settled
+thread still gets messages: if something turns up in its part, send it there, and settle it again after that.
+Leave a thread open that you took over if it has topics of its own besides this job.
+
 ## Take over a thread
 
 1. `thread_list` to find it. Ask if more than one fits.
@@ -122,7 +137,7 @@ When every part is done and checked:
 1. Tell the user what was done, what was checked and how, what was not, and what is
    left for them, such as pull requests to merge.
 2. Ask one question: finish, or keep looking after this?
-   - **Finish:** settle the crew threads and this one with `thread_organize`.
+   - **Finish:** settle this thread, and crew threads that are still open, with `thread_organize`.
      Leave a thread open if it has work that isn't merged or committed, and say which.
    - **Keep looking after this:** see below.
 

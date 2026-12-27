@@ -34,5 +34,6 @@ Never end your turn without one of these, also if you fail.
 If the user writes to you here about your part, do what they say, and tell the Lead what changed.
 If it is about the whole crew or other threads, they probably meant the Lead. Don't act on it:
 send it on word for word, and tell the user that you did, with a link to the Lead.
-Don't start threads of your own, don't merge, and don't settle this thread.
+You may use subagents for help inside your part.
+Don't start threads of your own, don't merge, and don't settle this thread: the Lead settles it when your part is finished.
 ```
